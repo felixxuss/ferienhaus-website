@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our holiday home in the forest – Småland, Sweden</title>
+<meta name="description" content="Cosy holiday home in the middle of the forest in Småland, Sweden. Photos, information about the area and location.">
+<link rel="alternate" hreflang="de" href="https://villa-ronja.de/">
+<link rel="alternate" hreflang="sv" href="https://villa-ronja.de/sv/">
+<link rel="alternate" hreflang="en" href="https://villa-ronja.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://villa-ronja.de/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../">
+
+<header class="hero" id="top">
+  <nav class="navbar">
+    <div class="nav-logo">Holiday Home Villa Ronja</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About the house</a></li>
+      <li><a href="#photos">Photos</a></li>
+      <li><a href="#area">The area</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button class="lang-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language: English">
+        <svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.5"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span><svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-menu">
+        <li><a href="../" hreflang="de" lang="de" data-lang="de"><svg class="flag" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a></li>
+        <li><a href="../sv/" hreflang="sv" lang="sv" data-lang="sv"><svg class="flag" viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg><span>Svenska</span></a></li>
+        <li><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.5"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="hero-content">
+    <h1>Our holiday home in the forest</h1>
+    <p>Peace, nature and comfort in the heart of Småland</p>
+  </div>
+</header>
+
+<main>
+
+  <section id="about" class="section">
+    <h2>About the house</h2>
+    <p>
+      Surrounded by forest and silence lies our cosy holiday home.
+      Enjoy Scandinavian comfort in around 100 m² of living space. <br><br>
+      Our holiday home combines modern design with true cosiness and is the perfect
+      retreat for your holiday. The heart of the house is the bright, open-plan living
+      area with a fireplace and a well-equipped kitchen – ideal for long dinners with
+      your loved ones. <br>Three cosy bedrooms offer a total of six sleeping places,
+      making the house a spacious holiday home for families or couples.
+      <br><br>After an active day in nature, the house's own sauna is waiting for you
+      to relax. Or let the day come to an end on the lovely terrace, surrounded by
+      the peace of nature.
+    </p>
+
+    <details class="ausstattung">
+      <summary>
+        <span>Amenities</span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="ausstattung-grid">
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><path d="M2 17v3M2 17h20M2 17v-4a2 2 0 0 1 2-2h4v6M22 17v3M22 17v-4a2 2 0 0 0-2-2H12v6"/><circle cx="6" cy="9" r="1.4" class="filled"/></svg>
+          <span>3 bedrooms</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10Z"/></svg>
+          <span>1 bathroom</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5"/><circle cx="17" cy="9.5" r="2.2"/><path d="M15.3 20c.3-2.3 2-4 3.9-4.3"/></svg>
+          <span>Max. 6 guests</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg>
+          <span>100 m²</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0"/><path d="M5 12a11 11 0 0 1 14 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1" class="filled"/></svg>
+          <span>Free Wi-Fi</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>TV</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/><circle cx="9" cy="9.5" r="1" class="filled"/><circle cx="12" cy="7.8" r="1" class="filled"/><circle cx="15" cy="9.5" r="1" class="filled"/><path d="M9 13.5c0-1.4 1.3-2.3 3-2.3s3 .9 3 2.3-1.3 2.3-3 2.3-3-.9-3-2.3Z"/></svg>
+          <span>Pets and dogs on request</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="14" r="4"/><path d="M12 11.5c.8 1 1.2 1.6 1.2 2.4a1.2 1.2 0 0 1-2.4 0c0-.5.2-.9.5-1.3"/><circle cx="7.5" cy="6" r="0.8" class="filled"/><circle cx="10.5" cy="6" r="0.8" class="filled"/><circle cx="13.5" cy="6" r="0.8" class="filled"/><circle cx="16.5" cy="6" r="0.8" class="filled"/></svg>
+          <span>Sauna</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="14" height="4" rx="1"/><path d="M20 9c0 1-1 1-1 2s1 1 1 2"/><line x1="3" y1="21" x2="21" y2="3"/></svg>
+          <span>No smoking</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+          <span>Ground floor &amp; upper floor</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 8h16"/><circle cx="7.5" cy="5.5" r="0.8" class="filled"/><rect x="7" y="11" width="10" height="7" rx="3.5"/></svg>
+          <span>Dishwasher</span>
+        </div>
+        <div class="ausstattung-item">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="13.5" r="5"/><circle cx="12" cy="13.5" r="2"/><circle cx="7.5" cy="6" r="0.8" class="filled"/><circle cx="10.5" cy="6" r="0.8" class="filled"/></svg>
+          <span>Washing machine</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section id="photos" class="section photos">
+    <h2>Photos</h2>
+
+    <div class="gallery-category">
+      <h3>The house</h3>
+      <div class="slideshow" data-category="haus">
+        <div class="slides"></div>
+        <button class="slide-btn prev" aria-label="Previous photo">&#10094;</button>
+        <button class="slide-btn next" aria-label="Next photo">&#10095;</button>
+        <div class="slide-dots"></div>
+      </div>
+    </div>
+
+    <div class="gallery-category">
+      <h3>The outdoor area</h3>
+      <div class="slideshow" data-category="aussenbereich">
+        <div class="slides"></div>
+        <button class="slide-btn prev" aria-label="Previous photo">&#10094;</button>
+        <button class="slide-btn next" aria-label="Next photo">&#10095;</button>
+        <div class="slide-dots"></div>
+      </div>
+    </div>
+
+    <div class="gallery-category">
+      <h3>The surroundings</h3>
+      <div class="slideshow" data-category="umgebung">
+        <div class="slides"></div>
+        <button class="slide-btn prev" aria-label="Previous photo">&#10094;</button>
+        <button class="slide-btn next" aria-label="Next photo">&#10095;</button>
+        <div class="slide-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="area" class="section">
+    <h2>The area</h2>
+    <p>
+      In the middle of Swedish nature, in the heart of the idyllic region of Småland,
+      lies our modern holiday home. <br>Only about 550 metres from the large lake
+      Vimmern, you have the perfect setting for swimming, fishing or paddling right on
+      your doorstep. <br>If you prefer to stay on land, take a walk through the
+      neighbouring forest, which is ideal for picking berries and mushrooms – a
+      wonderful place to leave everyday life behind. <br>The location is also perfect
+      for day trips. Close by are the original film locations of the famous Astrid
+      Lindgren films, including the idyllic Bullerbyn (Noisy Village). The theme park
+      Astrid Lindgren's World and the charming town of Vimmerby are also only about
+      20 minutes away by car. You can reach the impressive Norra Kvill National Park
+      in a short 10-minute drive, and the beautiful Lake Sommen in about 45 minutes.
+      If you long for the sea and the coast, the archipelago town of Västervik is
+      just an hour away.
+    </p>
+  </section>
+
+  <section id="location" class="section">
+    <h2>Location</h2>
+    <div id="map"></div>
+
+    <div class="wetter" id="wetter">
+      <h3>Local weather</h3>
+      <div class="wetter-content" id="wetterContent">
+        <p class="wetter-status">Loading weather …</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="section kontakt">
+    <h2>Contact</h2>
+    <p>Interested? Feel free to get in touch.</p>
+    <div class="kontakt-buttons">
+      <a href="mailto:villa-ronja-kontakt@outlook.de" class="btn">Send an email</a>
+      <a href="https://www.schwedenhaus-marianne.com" class="btn btn-buchen" id="buchenBtn" target="_blank" rel="noopener">Book now</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Holiday Home Sweden</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#10094;</button>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&#10095;</button>
+  <figure class="lightbox-figure">
+    <img src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<div class="modal-overlay" id="buchenModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <p>This link takes you to the <b>official booking page</b>.</p>
+    <div class="modal-buttons">
+      <button class="btn btn-buchen" id="modalWeiter">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/gallery-data.js"></script>
+<script src="../js/captions-data.js"></script>
+<script src="../js/poi-data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

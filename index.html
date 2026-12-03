@@ -5,20 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unser Ferienhaus im Wald – Småland, Schweden</title>
 <meta name="description" content="Gemütliches Ferienhaus mitten im Wald in Småland, Schweden. Fotos, Informationen zur Gegend und Lage.">
-<link rel="alternate" hreflang="de" href="https://villa-ronja.de/">
-<link rel="alternate" hreflang="sv" href="https://villa-ronja.de/sv/">
-<link rel="alternate" hreflang="x-default" href="https://villa-ronja.de/">
 <script>
-  // Besucher mit schwedischer Browsersprache beim ersten Besuch auf /sv/ schicken.
+  // Beim ersten Besuch nach Browsersprache weiterleiten:
+  // Schwedisch -> /sv/, Deutsch -> bleibt hier, alle anderen Sprachen -> /en/.
   // Wer die Sprache einmal selbst umgeschaltet hat, wird nicht mehr weitergeleitet.
+  // Suchmaschinen werden nie weitergeleitet, damit sie auch die deutsche Seite sehen.
   (function () {
     try {
-      var gewaehlt = localStorage.getItem('sprache');
+      if (localStorage.getItem('sprache')) return;
+      if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
       var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-      if (!gewaehlt && browser.indexOf('sv') === 0) location.replace('sv/');
+      if (!browser || browser.indexOf('de') === 0) return;
+      location.replace(browser.indexOf('sv') === 0 ? 'sv/' : 'en/');
     } catch (e) {}
   })();
 </script>
+<link rel="alternate" hreflang="de" href="https://villa-ronja.de/">
+<link rel="alternate" hreflang="sv" href="https://villa-ronja.de/sv/">
+<link rel="alternate" hreflang="en" href="https://villa-ronja.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://villa-ronja.de/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -37,14 +42,20 @@
       <li><a href="#lage">Lage</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
-    <div class="lang-switch" aria-label="Sprache wählen">
-      <span class="lang-aktiv" aria-current="true">DE</span>
-      <a href="sv/" hreflang="sv" lang="sv" data-lang="sv" title="Svenska">SV</a>
+    <div class="lang-switch">
+      <button class="lang-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache wählen: Deutsch">
+        <svg class="flag" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>DE</span><svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-menu">
+        <li><a href="./" hreflang="de" lang="de" data-lang="de" aria-current="true"><svg class="flag" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a></li>
+        <li><a href="sv/" hreflang="sv" lang="sv" data-lang="sv"><svg class="flag" viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg><span>Svenska</span></a></li>
+        <li><a href="en/" hreflang="en" lang="en" data-lang="en"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.5"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></li>
+      </ul>
     </div>
   </nav>
   <div class="hero-content">
     <h1>Unser Ferienhaus im Wald</h1>
-    <p>Ruhe, Natur und Gemütlichkeit mitten in Småland, Schweden</p>
+    <p>Ruhe, Natur und Gemütlichkeit mitten in Småland</p>
   </div>
 </header>
 

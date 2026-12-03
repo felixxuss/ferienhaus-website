@@ -7,7 +7,8 @@
 <meta name="description" content="Mysigt fritidshus mitt i skogen i Småland. Bilder, information om omgivningen och läget.">
 <link rel="alternate" hreflang="de" href="https://villa-ronja.de/">
 <link rel="alternate" hreflang="sv" href="https://villa-ronja.de/sv/">
-<link rel="alternate" hreflang="x-default" href="https://villa-ronja.de/">
+<link rel="alternate" hreflang="en" href="https://villa-ronja.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://villa-ronja.de/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -26,9 +27,15 @@
       <li><a href="#laget">Läge</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
-    <div class="lang-switch" aria-label="Välj språk">
-      <a href="../" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a>
-      <span class="lang-aktiv" aria-current="true">SV</span>
+    <div class="lang-switch">
+      <button class="lang-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Välj språk: Svenska">
+        <svg class="flag" viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg><span>SV</span><svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-menu">
+        <li><a href="../" hreflang="de" lang="de" data-lang="de"><svg class="flag" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a></li>
+        <li><a href="./" hreflang="sv" lang="sv" data-lang="sv" aria-current="true"><svg class="flag" viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg><span>Svenska</span></a></li>
+        <li><a href="../en/" hreflang="en" lang="en" data-lang="en"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.5"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></li>
+      </ul>
     </div>
   </nav>
   <div class="hero-content">

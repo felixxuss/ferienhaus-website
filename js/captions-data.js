@@ -37,5 +37,24 @@ const captionsData = {
     'images/umgebung/06.jpg': 'Västervik vid Östersjön',
     'images/umgebung/08.jpg': 'Norra Kvills nationalpark',
     'images/umgebung/10.jpg': 'Rönnäs vid sjön Sommen'
+  },
+  en: {
+    'images/haus/01.jpg': 'Cosy living room',
+    'images/haus/04.jpg': 'Fully equipped kitchen',
+    'images/haus/07.jpg': 'Bedroom 1 (ground floor)',
+    'images/haus/08.jpg': 'Bedroom 2 (ground floor)',
+    'images/haus/10.jpg': 'Bedroom 3 (upper floor)',
+    'images/haus/12.jpg': 'Bathroom with shower',
+    'images/aussenbereich/01.jpg': 'House with a view of the terrace',
+    'images/aussenbereich/03.jpg': 'Cosy wood-fired sauna',
+    'images/aussenbereich/05.jpg': 'Terrace',
+    'images/aussenbereich/08.jpg': 'Swimming lake in the forest',
+    'images/umgebung/01.jpg': 'Katthult farm',
+    'images/umgebung/03.jpg': 'Bullerbyn (Noisy Village)',
+    'images/umgebung/04.jpg': 'Astrid Lindgren\'s World',
+    'images/umgebung/05.jpg': 'Old town of Vimmerby',
+    'images/umgebung/06.jpg': 'Västervik on the Baltic Sea',
+    'images/umgebung/08.jpg': 'Norra Kvill National Park',
+    'images/umgebung/10.jpg': 'Rönnäs on Lake Sommen'
   }
 };

@@ -1,6 +1,6 @@
 // Sprache der Seite (aus <html lang="...">) und Pfad zum Website-Ordner.
-// Die schwedische Seite liegt in /sv/ und setzt <body data-base="../">.
-const LANG = document.documentElement.lang === 'sv' ? 'sv' : 'de';
+// Die schwedische (/sv/) und englische (/en/) Seite setzen <body data-base="../">.
+const LANG = ['sv', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'de';
 const BASE = document.body.dataset.base || '';
 
 // Texte, die per JavaScript erzeugt werden
@@ -24,13 +24,49 @@ const TEXTE = {
     wetterFehler: 'Väderdata kunde inte laddas.',
     foto: 'Foto',
     fotoAnzeigen: n => `Visa foto ${n}`
+  },
+  en: {
+    unserHaus: 'Our holiday home',
+    osmMitwirkende: 'OpenStreetMap</a> contributors',
+    heute: 'Today',
+    wochentage: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    unbekannt: 'Unknown',
+    wetterFehler: 'Weather data could not be loaded.',
+    foto: 'Photo',
+    fotoAnzeigen: n => `Show photo ${n}`
   }
 };
 const T = TEXTE[LANG];
 
-// Sprachumschalter: gewählte Sprache merken, damit die automatische
-// Weiterleitung nach Browsersprache sie nicht wieder überschreibt
-document.querySelectorAll('.lang-switch a[data-lang]').forEach(link => {
+// Sprachauswahl (Dropdown mit Flaggen)
+const langSwitch = document.querySelector('.lang-switch');
+const langButton = langSwitch.querySelector('.lang-button');
+
+function setzeSprachmenu(offen) {
+  langSwitch.classList.toggle('open', offen);
+  langButton.setAttribute('aria-expanded', offen ? 'true' : 'false');
+}
+
+langButton.addEventListener('click', e => {
+  e.stopPropagation();
+  setzeSprachmenu(!langSwitch.classList.contains('open'));
+  document.getElementById('navLinks').classList.remove('open');
+});
+
+document.addEventListener('click', e => {
+  if (!langSwitch.contains(e.target)) setzeSprachmenu(false);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && langSwitch.classList.contains('open')) {
+    setzeSprachmenu(false);
+    langButton.focus();
+  }
+});
+
+// Gewählte Sprache merken, damit die automatische Weiterleitung
+// nach Browsersprache sie nicht wieder überschreibt
+langSwitch.querySelectorAll('a[data-lang]').forEach(link => {
   link.addEventListener('click', () => {
     try { localStorage.setItem('sprache', link.dataset.lang); } catch (e) {}
   });
@@ -42,6 +78,7 @@ const navLinks = document.getElementById('navLinks');
 
 navToggle.addEventListener('click', () => {
   navLinks.classList.toggle('open');
+  setzeSprachmenu(false);
 });
 
 navLinks.querySelectorAll('a').forEach(link => {
@@ -96,41 +133,41 @@ window.addEventListener('load', passeKartenausschnittAn);
 
 // Wetter-Widget (Open-Meteo, kein API-Key nötig)
 const wetterCodes = {
-  0: ['☀️', 'Klarer Himmel', 'Klar himmel'],
-  1: ['🌤️', 'Überwiegend klar', 'Mestadels klart'],
-  2: ['⛅', 'Teilweise bewölkt', 'Växlande molnighet'],
-  3: ['☁️', 'Bewölkt', 'Mulet'],
-  45: ['🌫️', 'Nebel', 'Dimma'],
-  48: ['🌫️', 'Nebel mit Reifbildung', 'Dimma med rimfrost'],
-  51: ['🌦️', 'Leichter Nieselregen', 'Lätt duggregn'],
-  53: ['🌦️', 'Nieselregen', 'Duggregn'],
-  55: ['🌧️', 'Starker Nieselregen', 'Kraftigt duggregn'],
-  56: ['🌧️', 'Gefrierender Nieselregen', 'Underkylt duggregn'],
-  57: ['🌧️', 'Starker gefrierender Nieselregen', 'Kraftigt underkylt duggregn'],
-  61: ['🌦️', 'Leichter Regen', 'Lätt regn'],
-  63: ['🌧️', 'Regen', 'Regn'],
-  65: ['🌧️', 'Starker Regen', 'Kraftigt regn'],
-  66: ['🌧️', 'Gefrierender Regen', 'Underkylt regn'],
-  67: ['🌧️', 'Starker gefrierender Regen', 'Kraftigt underkylt regn'],
-  71: ['🌨️', 'Leichter Schneefall', 'Lätt snöfall'],
-  73: ['🌨️', 'Schneefall', 'Snöfall'],
-  75: ['❄️', 'Starker Schneefall', 'Kraftigt snöfall'],
-  77: ['❄️', 'Schneekörner', 'Snökorn'],
-  80: ['🌦️', 'Leichte Regenschauer', 'Lätta regnskurar'],
-  81: ['🌧️', 'Regenschauer', 'Regnskurar'],
-  82: ['🌧️', 'Starke Regenschauer', 'Kraftiga regnskurar'],
-  85: ['🌨️', 'Leichte Schneeschauer', 'Lätta snöbyar'],
-  86: ['❄️', 'Starke Schneeschauer', 'Kraftiga snöbyar'],
-  95: ['⛈️', 'Gewitter', 'Åska'],
-  96: ['⛈️', 'Gewitter mit Hagel', 'Åska med hagel'],
-  99: ['⛈️', 'Starkes Gewitter mit Hagel', 'Kraftig åska med hagel']
+  0: ['☀️', 'Klarer Himmel', 'Klar himmel', 'Clear sky'],
+  1: ['🌤️', 'Überwiegend klar', 'Mestadels klart', 'Mainly clear'],
+  2: ['⛅', 'Teilweise bewölkt', 'Växlande molnighet', 'Partly cloudy'],
+  3: ['☁️', 'Bewölkt', 'Mulet', 'Overcast'],
+  45: ['🌫️', 'Nebel', 'Dimma', 'Fog'],
+  48: ['🌫️', 'Nebel mit Reifbildung', 'Dimma med rimfrost', 'Freezing fog'],
+  51: ['🌦️', 'Leichter Nieselregen', 'Lätt duggregn', 'Light drizzle'],
+  53: ['🌦️', 'Nieselregen', 'Duggregn', 'Drizzle'],
+  55: ['🌧️', 'Starker Nieselregen', 'Kraftigt duggregn', 'Heavy drizzle'],
+  56: ['🌧️', 'Gefrierender Nieselregen', 'Underkylt duggregn', 'Freezing drizzle'],
+  57: ['🌧️', 'Starker gefrierender Nieselregen', 'Kraftigt underkylt duggregn', 'Heavy freezing drizzle'],
+  61: ['🌦️', 'Leichter Regen', 'Lätt regn', 'Light rain'],
+  63: ['🌧️', 'Regen', 'Regn', 'Rain'],
+  65: ['🌧️', 'Starker Regen', 'Kraftigt regn', 'Heavy rain'],
+  66: ['🌧️', 'Gefrierender Regen', 'Underkylt regn', 'Freezing rain'],
+  67: ['🌧️', 'Starker gefrierender Regen', 'Kraftigt underkylt regn', 'Heavy freezing rain'],
+  71: ['🌨️', 'Leichter Schneefall', 'Lätt snöfall', 'Light snowfall'],
+  73: ['🌨️', 'Schneefall', 'Snöfall', 'Snowfall'],
+  75: ['❄️', 'Starker Schneefall', 'Kraftigt snöfall', 'Heavy snowfall'],
+  77: ['❄️', 'Schneekörner', 'Snökorn', 'Snow grains'],
+  80: ['🌦️', 'Leichte Regenschauer', 'Lätta regnskurar', 'Light rain showers'],
+  81: ['🌧️', 'Regenschauer', 'Regnskurar', 'Rain showers'],
+  82: ['🌧️', 'Starke Regenschauer', 'Kraftiga regnskurar', 'Heavy rain showers'],
+  85: ['🌨️', 'Leichte Schneeschauer', 'Lätta snöbyar', 'Light snow showers'],
+  86: ['❄️', 'Starke Schneeschauer', 'Kraftiga snöbyar', 'Heavy snow showers'],
+  95: ['⛈️', 'Gewitter', 'Åska', 'Thunderstorm'],
+  96: ['⛈️', 'Gewitter mit Hagel', 'Åska med hagel', 'Thunderstorm with hail'],
+  99: ['⛈️', 'Starkes Gewitter mit Hagel', 'Kraftig åska med hagel', 'Heavy thunderstorm with hail']
 };
 
-// Wettercodes: [Icon, Deutsch, Schwedisch]
+// Wettercodes: [Icon, Deutsch, Schwedisch, Englisch]
 function wetterInfo(code) {
   const eintrag = wetterCodes[code];
   if (!eintrag) return ['🌡️', T.unbekannt];
-  return [eintrag[0], LANG === 'sv' ? eintrag[2] : eintrag[1]];
+  return [eintrag[0], eintrag[{ de: 1, sv: 2, en: 3 }[LANG]]];
 }
 
 const wetterWochentage = T.wochentage;
