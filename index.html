@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unser Ferienhaus im Wald – Småland, Schweden</title>
 <meta name="description" content="Gemütliches Ferienhaus mitten im Wald in Småland, Schweden. Fotos, Informationen zur Gegend und Lage.">
+<link rel="alternate" hreflang="de" href="https://villa-ronja.de/">
+<link rel="alternate" hreflang="sv" href="https://villa-ronja.de/sv/">
+<link rel="alternate" hreflang="x-default" href="https://villa-ronja.de/">
+<script>
+  // Besucher mit schwedischer Browsersprache beim ersten Besuch auf /sv/ schicken.
+  // Wer die Sprache einmal selbst umgeschaltet hat, wird nicht mehr weitergeleitet.
+  (function () {
+    try {
+      var gewaehlt = localStorage.getItem('sprache');
+      var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (!gewaehlt && browser.indexOf('sv') === 0) location.replace('sv/');
+    } catch (e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -23,6 +37,10 @@
       <li><a href="#lage">Lage</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
+    <div class="lang-switch" aria-label="Sprache wählen">
+      <span class="lang-aktiv" aria-current="true">DE</span>
+      <a href="sv/" hreflang="sv" lang="sv" data-lang="sv" title="Svenska">SV</a>
+    </div>
   </nav>
   <div class="hero-content">
     <h1>Unser Ferienhaus im Wald</h1>

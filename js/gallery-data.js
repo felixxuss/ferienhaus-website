@@ -1,16 +1,16 @@
 const galleryData = {
   haus: {
-    title: 'Haus',
+    title: { de: 'Haus', sv: 'Huset' },
     folder: 'images/haus',
     files: ['01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.jpg', '06.jpg', '07.jpg', '08.jpg', '09.jpg', '10.jpg', '11.jpg', '12.jpg', '13.jpg', '14.jpg']
   },
   aussenbereich: {
-    title: 'Außenbereich',
+    title: { de: 'Außenbereich', sv: 'Utomhus' },
     folder: 'images/aussenbereich',
     files: ['01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.jpg', '06.jpg', '07.jpg', '08.jpg', '09.jpg']
   },
   umgebung: {
-    title: 'Umgebung',
+    title: { de: 'Umgebung', sv: 'Omgivningen' },
     folder: 'images/umgebung',
     files: ['01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.jpg', '06.jpg', '07.jpg', '08.jpg', '09.jpg', '10.jpg']
   }

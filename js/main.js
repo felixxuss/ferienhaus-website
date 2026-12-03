@@ -1,3 +1,41 @@
+// Sprache der Seite (aus <html lang="...">) und Pfad zum Website-Ordner.
+// Die schwedische Seite liegt in /sv/ und setzt <body data-base="../">.
+const LANG = document.documentElement.lang === 'sv' ? 'sv' : 'de';
+const BASE = document.body.dataset.base || '';
+
+// Texte, die per JavaScript erzeugt werden
+const TEXTE = {
+  de: {
+    unserHaus: 'Unser Ferienhaus',
+    osmMitwirkende: 'OpenStreetMap</a>-Mitwirkende',
+    heute: 'Heute',
+    wochentage: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+    unbekannt: 'Unbekannt',
+    wetterFehler: 'Wetterdaten konnten nicht geladen werden.',
+    foto: 'Foto',
+    fotoAnzeigen: n => `Foto ${n} anzeigen`
+  },
+  sv: {
+    unserHaus: 'Vårt fritidshus',
+    osmMitwirkende: 'OpenStreetMap</a>-bidragsgivare',
+    heute: 'Idag',
+    wochentage: ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör'],
+    unbekannt: 'Okänt',
+    wetterFehler: 'Väderdata kunde inte laddas.',
+    foto: 'Foto',
+    fotoAnzeigen: n => `Visa foto ${n}`
+  }
+};
+const T = TEXTE[LANG];
+
+// Sprachumschalter: gewählte Sprache merken, damit die automatische
+// Weiterleitung nach Browsersprache sie nicht wieder überschreibt
+document.querySelectorAll('.lang-switch a[data-lang]').forEach(link => {
+  link.addEventListener('click', () => {
+    try { localStorage.setItem('sprache', link.dataset.lang); } catch (e) {}
+  });
+});
+
 // Mobile-Navigation ein-/ausklappen
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
@@ -16,13 +54,13 @@ const hausKoordinaten = [57.707521, 15.642175];
 const map = L.map('map', { scrollWheelZoom: false });
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">' + T.osmMitwirkende,
   maxZoom: 18
 }).addTo(map);
 
 L.marker(hausKoordinaten)
   .addTo(map)
-  .bindPopup('Unser Ferienhaus')
+  .bindPopup(T.unserHaus)
   .openPopup();
 
 // Ausflugsziele (siehe js/poi-data.js) als eigene Marker in Gold mit Icon
@@ -39,7 +77,7 @@ function poiIcon(emoji) {
 poiData.forEach(poi => {
   L.marker(poi.coords, { icon: poiIcon(poi.icon) })
     .addTo(map)
-    .bindPopup(`<strong>${poi.name}</strong><br>${poi.info}`);
+    .bindPopup(`<strong>${poi.name[LANG]}</strong><br>${poi.info[LANG]}`);
 });
 
 // Kartenausschnitt so wählen, dass Haus und alle Ausflugsziele sichtbar sind
@@ -58,41 +96,44 @@ window.addEventListener('load', passeKartenausschnittAn);
 
 // Wetter-Widget (Open-Meteo, kein API-Key nötig)
 const wetterCodes = {
-  0: ['☀️', 'Klarer Himmel'],
-  1: ['🌤️', 'Überwiegend klar'],
-  2: ['⛅', 'Teilweise bewölkt'],
-  3: ['☁️', 'Bewölkt'],
-  45: ['🌫️', 'Nebel'],
-  48: ['🌫️', 'Nebel mit Reifbildung'],
-  51: ['🌦️', 'Leichter Nieselregen'],
-  53: ['🌦️', 'Nieselregen'],
-  55: ['🌧️', 'Starker Nieselregen'],
-  56: ['🌧️', 'Gefrierender Nieselregen'],
-  57: ['🌧️', 'Starker gefrierender Nieselregen'],
-  61: ['🌦️', 'Leichter Regen'],
-  63: ['🌧️', 'Regen'],
-  65: ['🌧️', 'Starker Regen'],
-  66: ['🌧️', 'Gefrierender Regen'],
-  67: ['🌧️', 'Starker gefrierender Regen'],
-  71: ['🌨️', 'Leichter Schneefall'],
-  73: ['🌨️', 'Schneefall'],
-  75: ['❄️', 'Starker Schneefall'],
-  77: ['❄️', 'Schneekörner'],
-  80: ['🌦️', 'Leichte Regenschauer'],
-  81: ['🌧️', 'Regenschauer'],
-  82: ['🌧️', 'Starke Regenschauer'],
-  85: ['🌨️', 'Leichte Schneeschauer'],
-  86: ['❄️', 'Starke Schneeschauer'],
-  95: ['⛈️', 'Gewitter'],
-  96: ['⛈️', 'Gewitter mit Hagel'],
-  99: ['⛈️', 'Starkes Gewitter mit Hagel']
+  0: ['☀️', 'Klarer Himmel', 'Klar himmel'],
+  1: ['🌤️', 'Überwiegend klar', 'Mestadels klart'],
+  2: ['⛅', 'Teilweise bewölkt', 'Växlande molnighet'],
+  3: ['☁️', 'Bewölkt', 'Mulet'],
+  45: ['🌫️', 'Nebel', 'Dimma'],
+  48: ['🌫️', 'Nebel mit Reifbildung', 'Dimma med rimfrost'],
+  51: ['🌦️', 'Leichter Nieselregen', 'Lätt duggregn'],
+  53: ['🌦️', 'Nieselregen', 'Duggregn'],
+  55: ['🌧️', 'Starker Nieselregen', 'Kraftigt duggregn'],
+  56: ['🌧️', 'Gefrierender Nieselregen', 'Underkylt duggregn'],
+  57: ['🌧️', 'Starker gefrierender Nieselregen', 'Kraftigt underkylt duggregn'],
+  61: ['🌦️', 'Leichter Regen', 'Lätt regn'],
+  63: ['🌧️', 'Regen', 'Regn'],
+  65: ['🌧️', 'Starker Regen', 'Kraftigt regn'],
+  66: ['🌧️', 'Gefrierender Regen', 'Underkylt regn'],
+  67: ['🌧️', 'Starker gefrierender Regen', 'Kraftigt underkylt regn'],
+  71: ['🌨️', 'Leichter Schneefall', 'Lätt snöfall'],
+  73: ['🌨️', 'Schneefall', 'Snöfall'],
+  75: ['❄️', 'Starker Schneefall', 'Kraftigt snöfall'],
+  77: ['❄️', 'Schneekörner', 'Snökorn'],
+  80: ['🌦️', 'Leichte Regenschauer', 'Lätta regnskurar'],
+  81: ['🌧️', 'Regenschauer', 'Regnskurar'],
+  82: ['🌧️', 'Starke Regenschauer', 'Kraftiga regnskurar'],
+  85: ['🌨️', 'Leichte Schneeschauer', 'Lätta snöbyar'],
+  86: ['❄️', 'Starke Schneeschauer', 'Kraftiga snöbyar'],
+  95: ['⛈️', 'Gewitter', 'Åska'],
+  96: ['⛈️', 'Gewitter mit Hagel', 'Åska med hagel'],
+  99: ['⛈️', 'Starkes Gewitter mit Hagel', 'Kraftig åska med hagel']
 };
 
+// Wettercodes: [Icon, Deutsch, Schwedisch]
 function wetterInfo(code) {
-  return wetterCodes[code] || ['🌡️', 'Unbekannt'];
+  const eintrag = wetterCodes[code];
+  if (!eintrag) return ['🌡️', T.unbekannt];
+  return [eintrag[0], LANG === 'sv' ? eintrag[2] : eintrag[1]];
 }
 
-const wetterWochentage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const wetterWochentage = T.wochentage;
 
 async function ladeWetter() {
   const wetterContent = document.getElementById('wetterContent');
@@ -117,7 +158,7 @@ async function ladeWetter() {
       const min = Math.round(data.daily.temperature_2m_min[i]);
       return `
         <div class="wetter-day">
-          <div class="wetter-day-name">${i === 0 ? 'Heute' : wochentag}</div>
+          <div class="wetter-day-name">${i === 0 ? T.heute : wochentag}</div>
           <span class="wetter-icon">${icon}</span>
           <div class="wetter-temps">
             <span class="wetter-max">${max}°</span> <span class="wetter-min">${min}°</span>
@@ -135,7 +176,7 @@ async function ladeWetter() {
       </div>
       <div class="wetter-forecast">${tageHtml}</div>`;
   } catch (error) {
-    wetterContent.innerHTML = '<p class="wetter-status">Wetterdaten konnten nicht geladen werden.</p>';
+    wetterContent.innerHTML = `<p class="wetter-status">${T.wetterFehler}</p>`;
   }
 }
 
@@ -155,17 +196,19 @@ function buildSlideshow(container, captions) {
   const nextBtn = container.querySelector('.next');
 
   files.forEach((file, i) => {
-    const src = `${category.folder}/${file}`;
+    const key = `${category.folder}/${file}`;
+    const src = BASE + key;
 
     const slide = document.createElement('div');
     slide.className = 'slide' + (i === 0 ? ' active' : '');
 
     const img = document.createElement('img');
     img.src = src;
-    img.alt = `${category.title} – Foto ${i + 1}`;
+    img.dataset.key = key;
+    img.alt = `${category.title[LANG]} – ${T.foto} ${i + 1}`;
     slide.appendChild(img);
 
-    const caption = captions[src];
+    const caption = captions[key];
     if (caption) {
       const captionEl = document.createElement('div');
       captionEl.className = 'slide-caption';
@@ -177,7 +220,7 @@ function buildSlideshow(container, captions) {
 
     const dot = document.createElement('button');
     dot.className = 'dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', `Foto ${i + 1} anzeigen`);
+    dot.setAttribute('aria-label', T.fotoAnzeigen(i + 1));
     dot.addEventListener('click', () => goTo(i));
     dotsEl.appendChild(dot);
   });
@@ -219,7 +262,7 @@ function buildSlideshow(container, captions) {
   });
 }
 
-document.querySelectorAll('.slideshow').forEach(el => buildSlideshow(el, captionsData));
+document.querySelectorAll('.slideshow').forEach(el => buildSlideshow(el, captionsData[LANG]));
 
 // Lightbox: Foto in Originalformat groß anzeigen, mit Navigation zum
 // nächsten/vorherigen Foto der gleichen Kategorie und Bildunterschrift
@@ -238,7 +281,7 @@ function showLightboxImage(index) {
   const img = lightboxImages[lightboxIndex];
   lightboxImg.src = img.getAttribute('src');
   lightboxImg.alt = img.alt;
-  lightboxCaption.textContent = captionsData[img.getAttribute('src')] || '';
+  lightboxCaption.textContent = captionsData[LANG][img.dataset.key] || '';
 }
 
 document.querySelectorAll('.slideshow').forEach(container => {
